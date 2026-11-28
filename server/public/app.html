@@ -12,7 +12,7 @@ svg{display:block;width:100%;max-width:420px;height:auto;border:1px solid #8884;
 svg .overdue{fill:#d32f2f}svg .silent{fill:#a86a00}
 #note{color:#a86a00}
 </style></head><body>
-<h1 id="title">Lafiya</h1><small id="note"></small><div id="map"></div><div id="list">Loading...</div><h1>Latest clues</h1><div id="clues"></div>
+<h1 id="title">Lafiya</h1><small id="note"></small> <button id="fs" hidden>Full screen</button><div id="map"></div><div id="list">Loading...</div><h1>Latest clues</h1><div id="clues"></div>
 <p><small>Team notices only. Not an emergency service.</small></p>
 <script>
 const tg = window.Telegram?.WebApp; tg?.ready(); tg?.expand();
@@ -53,6 +53,31 @@ async function call(path, body) {
   const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status); return j;
 }
 const el = (id) => document.getElementById(id);
+// Telegram buttons. Without Telegram (a plain browser) none of this shows.
+let everyone = null; // { line, ids } for the main button: the first quick reply, to everyone who is on the run
+function setMain(s) {
+  const ids = s.status === 'active' ? s.volunteers.filter((v) => v.state !== 'waiting' && v.state !== 'out').map((v) => v.id) : [];
+  everyone = ids.length && s.presets[0] ? { line: s.presets[0], ids } : null;
+  if (!tg?.MainButton) return;
+  if (everyone) { tg.MainButton.setText(`Tell everyone: ${everyone.line}`.slice(0, 60)); tg.MainButton.show(); } else tg.MainButton.hide();
+}
+tg?.MainButton?.onClick(() => {
+  if (!everyone) return;
+  const { line, ids } = everyone;
+  const go = async (yes) => {
+    if (!yes) return;
+    let failed = 0;
+    for (const id of ids) { try { await call('/app/api/reply', { volunteerId: id, preset: 0 }); } catch { failed += 1; } }
+    tg.HapticFeedback?.notificationOccurred(failed ? 'warning' : 'success');
+    load();
+  };
+  // The pop-up asks first, since this reaches every lens at once.
+  if (tg.showConfirm) tg.showConfirm(`Send "${line}" to ${ids.length} ${ids.length === 1 ? 'person' : 'people'}?`, go); else go(true);
+});
+if (tg?.requestFullscreen && tg.isVersionAtLeast?.('8.0')) {
+  const fs = el('fs'); fs.hidden = false;
+  fs.onclick = () => { if (tg.isFullscreen) { tg.exitFullscreen(); fs.textContent = 'Full screen'; } else { tg.requestFullscreen(); fs.textContent = 'Exit full screen'; } };
+}
 const sent = new Map(); // button -> what to show on it for a few seconds, kept across redraws
 let loaded = false;
 async function load() {
@@ -61,6 +86,7 @@ async function load() {
     loaded = true; el('note').textContent = '';
     el('title').textContent = s.run ? `${s.team}: ${s.run}${s.status === 'ended' ? ' (finished)' : ''}` : s.team;
     el('note').textContent = s.plan?.tier === 'team' ? `Team plan until ${new Date(s.plan.until).toISOString().slice(0, 10)}` : 'Free plan';
+    setMain(s);
     el('map').innerHTML = s.status === 'active' ? dotMap(s.volunteers, esc) : '';
     el('list').innerHTML = s.volunteers.map((v) => `<div class="card"><div class="row"><span class="st ${esc(v.state)}">${mark[v.state] || '○'} ${esc(v.name)}</span><span>${esc(v.area)}</span></div>
       <small>${word[v.state] || esc(v.state)}${v.device?.model ? `, ${esc(v.device.model)}${v.device.ring ? ' + ring' : ''}` : ''}${v.battery != null ? `, glasses ${v.battery}%` : ''}, ${v.checkins} check-ins${v.pos?.at ? `, position seen ${ago(v.pos.at)}` : ''}</small><br>
