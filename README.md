@@ -114,8 +114,8 @@ Speech can mean a check-in, quick clue, backup (confirm screen only), cancel, or
 
 | Prize line on the event page | Where Lafiya answers it |
 |---|---|
-| Track 1 example: "Reply by voice, or approve a reply drafted by an AI agent" | Volunteers answer by voice (hold to talk) or with one tap. Under each clue the coordinator gets up to 2 AI-drafted replies to approve with one press (seen live, not yet pressed live) |
-| Best Telegram: "the best use of Telegram (accounts, bots, channels or Mini Apps) on G2" | A bot, and a Mini App (on the live server, not yet opened inside Telegram). I left out user accounts, since acting as someone means reading their private chats |
+| Track 1 example: "Reply by voice, or approve a reply drafted by an AI agent" | Volunteers answer by voice (hold to talk) or with one tap. Under each clue the coordinator gets up to 2 AI-drafted replies to approve with one press (pressed live in Telegram, reply sent; delivery to a lens not checked) |
+| Best Telegram: "the best use of Telegram (accounts, bots, channels or Mini Apps) on G2" | A bot, and a Mini App (opened inside Telegram, shows the team and its clues). I left out user accounts, since acting as someone means reading their private chats |
 
 | What it does | Telegram feature |
 |---|---|
@@ -189,8 +189,8 @@ All seven are fixed and tested: the board posted three times at once; turning on
 | Voice on the lens | Simulator and PC microphone, phrases played by the computer's voice. "The bridge on Mill Lane is flooded" came back word for word. "I am OK" checked in, "I am not OK" didn't. 5 recorded phrases came back right in 3 to 4 s, and "I don't need backup" stayed a clue. One phrase was misheard once and posted as a free clue. Not tried: a human voice on the lens, the glasses mic |
 | App closed | The simulator only sends an exit right after a menu pick, which Lafiya ignores. Fake glasses only. Unknown whether the notice leaves a real phone |
 | Discord | A webhook notice reached a real channel in 1 second. Reply buttons with fakes only |
-| AI | Ran for real through OpenRouter (Claude Haiku): one line in 2.1 s, a summary in 2.6 s, AI buttons under a live clue (never pressed). Answer choices not yet |
-| Mini App | On the live server. Not opened inside Telegram yet |
+| AI | Ran for real through OpenRouter (Claude Haiku): one line in 2.1 s, a summary in 2.6 s, AI buttons under a live clue (pressed live, reply sent). Answer choices not yet |
+| Mini App | Opened inside Telegram on the live server. Shows team, plan and clues |
 | Real G2 glasses | Simulator only. Camera, album, left temple tap and "Still there?" are untested, since the simulator sends no photos or motion |
 | Not built | An arrow to your area, a trail map |
 | Gaps not fixed yet | Without a linked coordinator chat, a pairing code can land in the group (with a warning), and the first to open a `?start=` link becomes that volunteer's chat (the group is told who). A first private `/start` shows volunteers the coordinator commands |
