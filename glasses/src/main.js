@@ -1,4 +1,4 @@
-import { waitForEvenAppBridge, DeviceModel, OsEventTypeList, EventSourceType, StartUpPageCreateResult, DeviceConnectType, AudioInputSource, AudioSpeakerRole, ImuReportPace } from '@evenrealities/even_hub_sdk';
+import { waitForEvenAppBridge, AppLocationAccuracy, DeviceModel, OsEventTypeList, EventSourceType, StartUpPageCreateResult, DeviceConnectType, AudioInputSource, AudioSpeakerRole, ImuReportPace } from '@evenrealities/even_hub_sdk';
 import { view, BOXES, MENU, ANSWER_ITEM, questionText, questionRows, SPEAK, quickClues, HOLD_MAX_S, HOLD_MIN_MS, holdScreen, listenScreen, thinkScreen, confirmScreen, isOk, voiceAction, okScreen, stillScreen, backupScreen, PHOTO_ITEM, pictureSize, toGrey, fit } from './view.js';
 import { makeStillness } from './motion.js';
 
@@ -31,6 +31,7 @@ function endedByServer() {
   ok.run += 1; clearInterval(voice.timer); state.pending = null; state.pendingAudio = null; voice.frames = [];
   bridge?.audioControl(false).catch(() => {}); // the microphone never stays open
   state.lastPicture = null; state.newPicture = null; clearTimeout(state.pictureTimer);
+  stopLocation();
   state.token = null; state.sync = null; state.join = null; state.ended = true; state.mode = 'glance'; state.reply = null; state.question = null; state.answering = null;
   bridge?.setLocalStorage('callout.token', '').catch(() => {});
   if (listUp) bridge.rebuildPageContainer(TEXT_PAGE()).catch(() => {}); else paint();
@@ -399,10 +400,39 @@ function flash(msg, ms = 3000) {
   flashTimer = setTimeout(() => { state.flash = ''; paint(); }, ms);
 }
 
+// Live location: the phone pushes each new position, so the last one is always fresh. Where it is
+// missing or fails, pos() below asks once as before. A move of 25 m or more reaches the server at
+// once (at most every 15 s) instead of waiting for the next 30 s heartbeat.
+const MOVE_PUSH_M = 25, MOVE_PUSH_GAP_MS = 15000, FRESH_POS_MS = 20000;
+let locWatch = null, lastMovePush = 0;
+function metresBetween(a, b) {
+  const R = 6371000, rad = Math.PI / 180, dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function watchLocation() {
+  if (locWatch || typeof bridge?.startAppLocationUpdates !== 'function' || typeof bridge.onAppLocationChanged !== 'function') return;
+  try {
+    locWatch = bridge.onAppLocationChanged((l) => {
+      if (!l || typeof l.latitude !== 'number' || typeof l.longitude !== 'number') return;
+      const before = state.pos;
+      state.pos = { lat: l.latitude, lng: l.longitude }; state.posAt = Date.now();
+      const moved = !before || metresBetween(before, state.pos) >= MOVE_PUSH_M;
+      if (moved && state.token && !state.closed && Date.now() - lastMovePush >= MOVE_PUSH_GAP_MS) { lastMovePush = Date.now(); heartbeat(); }
+    });
+    Promise.resolve(bridge.startAppLocationUpdates({ accuracy: AppLocationAccuracy.High, distanceFilter: 10, intervalMs: 10000 })).catch(() => {});
+  } catch { locWatch = null; /* pos() still asks once per use */ }
+}
+function stopLocation() {
+  try { locWatch?.(); bridge?.stopAppLocationUpdates?.()?.catch?.(() => {}); } catch { /* nothing to stop */ }
+  locWatch = null;
+}
+
 async function pos() {
+  if (state.pos && state.posAt && Date.now() - state.posAt < FRESH_POS_MS) return state.pos;
   try {
     const l = await bridge.getAppLocation({ timeoutMs: 3000 });
-    if (l) state.pos = { lat: l.latitude, lng: l.longitude }; // the long poll sends the last known one
+    if (l) { state.pos = { lat: l.latitude, lng: l.longitude }; state.posAt = Date.now(); } // the long poll sends the last known one
     return l ? state.pos : undefined;
   } catch { return undefined; }
 }
@@ -517,6 +547,7 @@ async function pair(code) {
 async function adopt(token) {
   state.token = token; state.signedOut = false; state.ended = false; state.join = null; join.id += 1; long.rev = -1;
   await bridge.setLocalStorage('callout.token', token); phoneStatus();
+  watchLocation();
   await sync(); await heartbeat();
 }
 
@@ -566,7 +597,7 @@ const CLOSED = { [OsEventTypeList.FOREGROUND_EXIT_EVENT]: 'foreground_exit', [Os
 function appClosed(reason) {
   if (state.closed) return;
   if (!['glance', 'presets', 'question', 'picture'].includes(state.mode)) cancelClue(''); // the microphone never stays open
-  state.closed = true; long.live = false; long.ctl?.abort();
+  state.closed = true; long.live = false; long.ctl?.abort(); stopLocation();
   if (!state.token || state.signedOut || window.__quiet) return;
   // keepalive lets the request finish even if the page is going away. Not verified on a phone.
   fetch(`${SERVER}/api/heartbeat`, {
@@ -706,6 +737,7 @@ async function start() {
     if (s.connectType === DeviceConnectType.Connected || worn || lowNow) heartbeat();
     paint();
   });
+  if (state.token) watchLocation();
   window.callout = { pair, sync, checkIn };
   // Local testing: open the page with ?code=XXXX to pair without typing.
   const urlCode = new URLSearchParams(location.search).get('code');

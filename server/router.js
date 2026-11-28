@@ -10,7 +10,7 @@ const OPEN = new Set(['run_started', 'joined', 'debrief', 'summary']);
 export const PRESETS = ['Stay where you are', 'Move to your next area', 'Return to base', 'Call me'];
 
 const MIN_MOVE_M = 25;      // a live location moves only after this many metres...
-const MIN_GAP_MS = 60_000;  // ...and at most once a minute, to stay under Telegram's group limit
+const MIN_GAP_MS = 30_000;  // ...and at most every 30 s, to stay under Telegram's group limit
 
 export function metres(a, b) {
   const R = 6371000, rad = (d) => (d * Math.PI) / 180;

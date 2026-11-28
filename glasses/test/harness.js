@@ -25,7 +25,7 @@ export const syncReply = (patch = {}) => ({
   runName: 'Elm Street', area: 'Area A1', dueInMs: 600000, step: 0, replies: [], team: [], question: null, ...patch,
 });
 
-export async function startApp({ routes = {}, storage = { 'callout.token': 'tok' }, search = '', device, user } = {}) {
+export async function startApp({ routes = {}, storage = { 'callout.token': 'tok' }, search = '', device, user, live = false } = {}) {
   const requests = [];
   const server = {
     '/api/sync': () => syncReply(),
@@ -52,6 +52,8 @@ export async function startApp({ routes = {}, storage = { 'callout.token': 'tok'
     async getLocalStorage(k) { return this.storage.get(k) || ''; },
     async setLocalStorage(k, v) { this.storage.set(k, v); return true; },
     async getAppLocation() { return null; },
+    // Live location: a test calls glasses.moveTo(lat, lng) to play a push from the phone.
+    ...(live && { async startAppLocationUpdates(o) { this.liveOpts = o; return true; }, async stopAppLocationUpdates() { this.liveStopped = true; return true; }, onAppLocationChanged(cb) { this.moveTo = (latitude, longitude) => cb({ latitude, longitude }); return () => { this.moveTo = null; }; } }),
     async shutDownPageContainer(mode) { this.exits.push(mode); return true; },
     onEvenHubEvent(cb) { this.emit = cb; return () => {}; },
     onDeviceStatusChanged() { return () => {}; },

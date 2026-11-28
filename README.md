@@ -77,7 +77,7 @@ npm test
 |---|---|---|
 | `npm run proof` | A full run on a fake Telegram chat: pairing, clue pin, reply, notices at 17 and 22 minutes, battery, glasses off, gone quiet, debrief, clean-up | 23 of 23 checks pass, 37 messages sent |
 | `npm test` | Server tests, with a fake clock so timers run in milliseconds | 210 of 210 pass |
-| `cd glasses; npm install; npm test` | The lens app against fake glasses and a fake server | 70 of 70 pass |
+| `cd glasses; npm install; npm test` | The lens app against fake glasses and a fake server | 72 of 72 pass |
 | `npm ci --prefix glasses; npm run panel:proof` | The real lens app against a local server, with fake glasses input and a fake Telegram | All checks pass |
 
 GitHub Actions runs all four on each push. The glasses app is a private beta on Even Hub (0.2.2) with 3 testers invited. Nobody has run it on real glasses yet.
@@ -90,7 +90,7 @@ The server uses one outside package, an MP3 encoder for voice notes. Everything 
 |---|---|
 | "Usefulness on G2 · 30%. Solves a real everyday moment, works at a glance and hands-free." | The check-in on a field shift. At a glance: countdown, area, team count. Hands-free: hold to talk, and a due check-in listens for "OK" |
 | "Read and write · 25%. Acting is fast: a short phrase, one tap or the ring, with smart defaults or AI drafts instead of long dictation." | Read: the reply as one line, a photo from the coordinator, and questions with up to 3 one-tap answers. Write: one tap checks in, picks a quick clue or says "got it", or hold, speak, let go. The coordinator answers with a button, an AI suggestion, a reaction, a line, a photo or a voice message, to one person or everyone |
-| "Technical execution · 20%. Works end to end, reliable, clean code." | End to end on the live server with real Telegram, and a try page that needs no glasses. 210 server tests, 70 lens tests, 23 proof checks. Timers live on the server, so a paused phone still gets noticed. With no signal, items wait and go out later |
+| "Technical execution · 20%. Works end to end, reliable, clean code." | End to end on the live server with real Telegram, and a try page that needs no glasses. 210 server tests, 72 lens tests, 23 proof checks. Timers live on the server, so a paused phone still gets noticed. With no signal, items wait and go out later |
 | "UX for display and voice · 15%. Clear on a 576 × 288 monochrome display, natural by voice." | A bright main line, a dim status line and a dim hint, each with a line limit. Plain glyphs (● ○ ▲), since the lens drops emoji. Every gesture gets an answer on screen |
 | "Business potential and safety · 10%. Real users and demand, careful with data and money." | Team notices only, not an emergency service. "I'm not OK" never checks in. Only the coordinator can act. No position kept after a run, keys only as hashes, the run notice says what goes to the AI. A Team plan paid in Telegram Stars, with refunds. A safety record file at the end of each run. No real users yet, buyers are a guess |
 
@@ -104,7 +104,7 @@ The server uses one outside package, an MP3 encoder for voice notes. Everything 
 | Menu and list container | Lens menu, quick clues, one-tap answers |
 | Microphone audio | Hold to talk (up to 10 s), Clue by voice (4 s), the spoken "OK". With voice notes on, the clue's recording goes with it. Frames marked as another speaker are dropped (untested) |
 | Motion sensor, device status | "Still there?" after about five minutes with no head movement. Battery, worn, in case, connection |
-| App location, camera, album | Last known position on clues and check-ins. A photo on the last clue |
+| Live app location (`startAppLocationUpdates`), camera, album | The phone pushes each new position to the lens, so clues and check-ins carry a fresh one. A move of 25 m or more reaches the coordinator within 15 s. Stops when the app closes or the person signs out. A photo on the last clue |
 | Local storage, exit events | Sign-in key and the offline queue. Closing the app tells the coordinator |
 | Device info, user info | The coordinator sees each wearer's glasses model. The lens greets the wearer by first name, which never leaves the glasses |
 
@@ -124,7 +124,7 @@ Speech can mean a check-in, quick clue, backup (confirm screen only), cancel, or
 | Refusals and group pairing codes shown to one person only, never safety notices | Ephemeral messages |
 | One status board, pinned and edited in place | `pinChatMessage`, `editMessageText` |
 | Clues and backup requests as map pins with reply buttons and AI suggestions. Mark OK green, Check in blue | `sendVenue`, inline keyboard, button `style` |
-| Live location (stopped at the end), a topic per run, a photo under its clue | `editMessageLiveLocation`, `createForumTopic`, `sendPhoto` |
+| Live location that follows the wearer (moves after 25 m, at most every 30 s, stopped at the end), a topic per run, a photo under its clue | `editMessageLiveLocation`, `createForumTopic`, `sendPhoto` |
 | A coordinator photo or voice message shows on the lens (voice as words) | `getFile`, speech to text |
 | `/reply all` and `/ask all` reach every lens on the run, and the board counts the answers | `editMessageText` |
 | `/voice on`: a spoken clue's recording under the clue, protected. Off by default | `sendVoice` |
@@ -174,6 +174,7 @@ What goes to the AI service, only if a key is set (Claude or OpenRouter): clue w
 | "Still there?", Discord buttons, Mini App | [motion.test.js](glasses/test/motion.test.js), [discord.test.js](test/discord.test.js), [miniapp.test.js](test/miniapp.test.js) | Tested with fakes only |
 | Photo from the coordinator on the lens | [picture.test.js](test/picture.test.js), [picture.test.js](glasses/test/picture.test.js) | Tested. Sent from real Telegram as a reply to a clue and drawn in the simulator |
 | Voice notes, off until `/voice on`, never stored | [voicenote.test.js](test/voicenote.test.js), [voicenote.test.js](glasses/test/voicenote.test.js) | Tested. Arrived in real Telegram under the clue, played back, and removed by `/end clear`. Off, no recording went out |
+| Live location pushed from the phone | [live.test.js](glasses/test/live.test.js), [live-missing.test.js](glasses/test/live-missing.test.js) | Tested with a fake phone feed. Not tried on a real phone or glasses |
 | Safety record file, Team plan in Stars, glasses model on the board | [record.test.js](test/record.test.js), [stars.test.js](test/stars.test.js), [kit.test.js](glasses/test/kit.test.js) | Tested with fakes only. No real Stars payment yet |
 | `/try` practice teams: separate, 30 minutes, capped, no Telegram, Sheet, AI or disk | [sandbox.test.js](test/sandbox.test.js) | Tested, and run in a browser at desktop and phone width |
 
