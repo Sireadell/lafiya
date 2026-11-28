@@ -106,7 +106,7 @@ npm test
 | `cd glasses; npm install; npm test` | The lens app against fake glasses and a fake server | 72 of 72 pass |
 | `npm ci --prefix glasses; npm run panel:proof` | The real lens app against a local server, with fake glasses input and a fake Telegram | All checks pass |
 
-GitHub Actions runs all four on each push. The glasses app is a private beta on Even Hub (0.2.2) with 3 testers invited. Nobody has run it on real glasses yet.
+GitHub Actions runs all four on each push. The glasses app is a private beta on Even Hub with 3 testers invited. Nobody has run it on real glasses yet.
 
 The server uses one outside package, an MP3 encoder for voice notes. Everything else is plain Node.
 
