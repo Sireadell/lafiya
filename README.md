@@ -6,6 +6,8 @@
 
 **A check-in on Even G2 glasses, run from the team's Telegram group, so a coordinator knows in minutes when someone on a small field team goes quiet.**
 
+Demo video (2:56): https://youtu.be/hwpQFUouZj8. It runs in the Even Hub simulator, not on real glasses.
+
 ![Ana's lens: next check-in time, her area and how many of the team have checked in](docs/img/03-lens.jpg)
 *Ana's lens in the Even Hub simulator, shown over a stock photo of a doorway.*
 
@@ -14,6 +16,18 @@
 | Try it, no glasses | https://callout-dih6.onrender.com/try (the lens and the team chat side by side, no sign-in) |
 | Status page | https://callout-dih6.onrender.com/status (which parts are on, no names or positions) |
 | Code | https://github.com/Sireadell/lafiya |
+
+## See it catch a missed check-in
+
+This is the one thing Lafiya exists to do, and you can watch it happen in under four minutes.
+
+1. Open [/try](https://callout-dih6.onrender.com/try). The lens on the left shows "Next check-in" counting down. Practice check-ins are due every 2 minutes.
+2. Press **Tap** once to check in, then stop touching the lens.
+3. When the countdown runs out, the lens flips to "▲ OVERDUE".
+4. 30 seconds later, the chat on the right gets "Missed check-in notice: Alex (Area A1)", with reply buttons. One minute after that, the whole team gets "Still no check-in from Alex".
+5. Press **Reached them, mark OK** under the notice. It now reads "Marked OK by Sam."
+
+On a real run the gaps are longer: a check-in every 15 minutes, the coordinator told 2 minutes after it's due, and the whole team 5 minutes after that (17 and 22 minutes). `npm run proof` checks both notices at those real times, on a fake clock.
 
 ## Why I built it
 
@@ -51,6 +65,18 @@ When Maria ends the run, the group gets a table: check-ins, missed ones, and any
 
 It's built on the Even Hub SDK (text and image containers, ring and temple taps, the glasses microphone, motion and device status) and on Telegram's Bot API with a Mini App. A clue becomes a Telegram map pin about 0.65 seconds after it reaches the server (four clues, 626 to 687 ms).
 
+## How this differs from what exists
+
+| | Lafiya | Even AI on its own | A plain Telegram group chat | A paid lone-worker alarm service |
+|---|---|---|---|---|
+| Who notices a missed check-in | The server, on a timer. Coordinator told at 17 minutes, team at 22 | Nobody. It answers the wearer, it doesn't watch a team | Only someone who happens to spot the silence | The service, on its own timer |
+| Hands-free | One tap or "OK" on the glasses | Yes, by voice | No, phone out of the pocket | Usually a phone app or a worn alarm button |
+| With glasses off | A Check in button in the volunteer's own Telegram chat, and the coordinator is told the glasses came off | Not used | Works, it's a phone | Works, it's a phone or a device |
+| Setup | Add the bot to the group the team already uses, then `/run` | Nothing to set up | Nothing to set up | Sign up, add each worker, train them on its app |
+| Cost to a small team | Free for 8 people per run. Every volunteer needs G2 glasses | Built into the glasses | Free | Paid per worker |
+| Positions | Shared with your own team only, cleared at `/end` | No team positions | Stay in the chat for good | Held by the provider |
+| What it can't do | Call anyone or replace 999 or 911. Not yet tried on real glasses | Tell anyone else you've gone quiet | Notice a silence by itself | Usually its own app, apart from the chat the team already uses |
+
 ## Check it in one minute
 
 ![The try page: the lens on the left, the team chat on the right](docs/img/08-try.jpg)
@@ -61,7 +87,7 @@ Open [/try](https://callout-dih6.onrender.com/try). You don't need glasses, a si
 2. Type a clue, say "gate on Mill Lane is locked", and press **Say it**. It lands in the chat with reply buttons.
 3. Press a reply button there. It shows on the lens. Tap again to say "got it".
 
-The page lists more, up to a missed check-in notice after about two and a half minutes.
+The page lists more. The missed check-in steps are [above](#see-it-catch-a-missed-check-in).
 
 To check the code yourself, you need Node 22 or newer. No keys or accounts.
 
@@ -220,7 +246,7 @@ A guess: I haven't asked a buyer or tested a price. I'd start with groups that a
 
 ## Run it with your own bot
 
-1. Get a bot token from @BotFather. In `callout`, run `Copy-Item .env.example .env` and put the token in `.env`.
+1. Get a bot token from @BotFather. In `lafiya`, run `Copy-Item .env.example .env` and put the token in `.env`.
 2. Run `npm install`, then `npm start`. The log says "Telegram: polling".
 3. Send `/start` to your bot and use its link to add it to a group as admin.
 4. In the group: `/team Test`, `/run Elm Street`, `/add Ana | Area A1`. A pairing code appears.
