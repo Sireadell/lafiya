@@ -44,7 +44,7 @@ This is the one thing Lafiya exists to do, and you can watch it happen in under 
 4. 30 seconds later, the chat on the right gets "Missed check-in notice: Alex (Area A1)", with reply buttons. One minute after that, the whole team gets "Still no check-in from Alex".
 5. Press **Reached them, mark OK** under the notice. It now reads "Marked OK by Sam."
 
-On a real run the gaps are longer: a check-in every 15 minutes, the coordinator told 2 minutes after it's due, and the whole team 5 minutes after that (17 and 22 minutes). `npm run proof` checks both notices at those real times, on a fake clock.
+On a real run the gaps are longer: a check-in every 15 minutes, the coordinator told 2 minutes after it's due, and the whole team 5 minutes after that (17 and 22 minutes). `npm run proof` checks both notices at those real times, on a simulated clock (no real waiting).
 
 ## What is real and what is not
 
@@ -52,14 +52,14 @@ On a real run the gaps are longer: a check-in every 15 minutes, the coordinator 
 
 | Claim | Status |
 |---|---|
-| Missed check-in: coordinator told at 17 minutes, team at 22 | Seen live with real Telegram, on short timers. The real times are checked on a fake clock |
+| Missed check-in: coordinator told at 17 minutes, team at 22 | Seen live with real Telegram, on short timers. The real times are checked by automated tests on a simulated clock |
 | A clue lands in the group as a map pin with reply buttons | Seen live with real Telegram |
 | A coordinator's reply reaches the lens in about 2 seconds | Seen live with real Telegram, for a button, a typed line and a photo |
 | Only the setup person or an admin can act | Seen live with real Telegram, from a second account |
 | No position kept after a run | Tested. The live Sheet copy, read after a run, had 0 coordinate-shaped numbers |
 | "I am OK" checks in, "I am not OK" doesn't | Seen in the simulator with the computer's voice. A human voice and the glasses mic not tried |
-| Check-ins wait with no signal and go out later | Tested with fakes only |
-| Team plan paid in Telegram Stars, safety record file | Tested with fakes only |
+| Check-ins wait with no signal and go out later | Covered by automated tests, not yet run live |
+| Team plan paid in Telegram Stars, safety record file | Covered by automated tests, not yet run live |
 | Real G2 glasses, real users, a real Stars payment | Not tried |
 
 The live runs found seven bugs. All are fixed and tested. The full claim-by-claim table, with the test file behind each one, is in [docs/DETAILS.md](docs/DETAILS.md).
@@ -128,10 +128,10 @@ npm test
 
 | Command | What it shows | Result today |
 |---|---|---|
-| `npm run proof` | A full run on a fake Telegram chat: pairing, clue pin, reply, notices at 17 and 22 minutes, battery, glasses off, gone quiet, debrief, clean-up | 23 of 23 checks pass, 37 messages sent |
-| `npm test` | Server tests, with a fake clock so timers run in milliseconds | 210 of 210 pass |
-| `cd glasses; npm install; npm test` | The lens app against fake glasses and a fake server | 72 of 72 pass |
-| `npm ci --prefix glasses; npm run panel:proof` | The real lens app against a local server, with fake glasses input and a fake Telegram | All checks pass |
+| `npm run proof` | A full run on a Telegram stand-in (a copy of the chat that runs on your computer): pairing, clue pin, reply, notices at 17 and 22 minutes, battery, glasses off, gone quiet, debrief, clean-up | 23 of 23 checks pass, 37 messages sent |
+| `npm test` | Server tests, with a simulated clock so timers run in milliseconds | 210 of 210 pass |
+| `cd glasses; npm install; npm test` | The lens app against simulated glasses and a stand-in server | 72 of 72 pass |
+| `npm ci --prefix glasses; npm run panel:proof` | The real lens app against a local server, with simulated glasses input and a Telegram stand-in | All checks pass |
 
 GitHub Actions runs all four on each push. The glasses app is a private beta on Even Hub with 3 testers invited. Nobody has run it on real glasses yet.
 

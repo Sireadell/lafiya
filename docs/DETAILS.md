@@ -78,16 +78,16 @@ What goes to the AI service, only if a key is set (Claude or OpenRouter): clue w
 | Hold to talk, three-box lens, quick clues per run, one-tap answers, 4 digit join | [glasses/test](../glasses/test), [ask.test.js](../test/ask.test.js), [join.test.js](../test/join.test.js) | Tested. Live: Ben tapped "No" and it showed under the question in about 2 seconds |
 | Replies pushed by a held request, `/status` timings | [longpoll.test.js](../test/longpoll.test.js) | Tested. Live: a button press, a typed reply and a photo each reached the lens in about 2 seconds |
 | `/reply all`, `/ask all` with a count on the board, voice message replies | [everyone.test.js](../test/everyone.test.js), [stt.test.js](../test/stt.test.js) | Tested. Live, once each: `/reply all` reached both lenses, the board read "Yes 1, No 1" after `/ask all Are you OK?`, 20 typed replies in a row all arrived, and a 3 second voice reply showed on Ana's lens as "Check the blue door first." |
-| One-person messages, AI suggestions, button colours, table debrief, two teams, app-closed notice | [private.test.js](../test/private.test.js), [drafts.test.js](../test/drafts.test.js), [debrief.test.js](../test/debrief.test.js), [closed.test.js](../test/closed.test.js) | Tested. Live: a code shown "Only visible to you", and AI buttons. The rest fake Telegram only |
+| One-person messages, AI suggestions, button colours, table debrief, two teams, app-closed notice | [private.test.js](../test/private.test.js), [drafts.test.js](../test/drafts.test.js), [debrief.test.js](../test/debrief.test.js), [closed.test.js](../test/closed.test.js) | Tested. Live: a code shown "Only visible to you", and AI buttons. The rest only in automated tests on a Telegram stand-in, not yet run live |
 | Offline queue keeps its own time (30 minute cap, never the future) | [review.test.js](../test/review.test.js), [offline.test.js](../glasses/test/offline.test.js) | Tested: with the signal cut, two check-ins wait, the lens shows "2 waiting to send", and both go out once, oldest first. No real signal loss yet |
-| `/end clear` | [review.test.js](../test/review.test.js) | Fake Telegram only |
+| `/end clear` | [review.test.js](../test/review.test.js) | Only in automated tests on a Telegram stand-in, not yet run live |
 | No emergency, life-saving or health wording; AI suggestions with words like trapped or hurt are dropped | [engine.test.js](../test/engine.test.js), [view.test.js](../glasses/test/view.test.js), [ai.test.js](../test/ai.test.js) | Tested |
 | Sheet in and out, AI line and summary | [ai.test.js](../test/ai.test.js) | Tested. Ran live with a real Sheet and a real `/end` |
-| "Still there?", Discord buttons, Mini App | [motion.test.js](../glasses/test/motion.test.js), [discord.test.js](../test/discord.test.js), [miniapp.test.js](../test/miniapp.test.js) | Tested with fakes only |
+| "Still there?", Discord buttons, Mini App | [motion.test.js](../glasses/test/motion.test.js), [discord.test.js](../test/discord.test.js), [miniapp.test.js](../test/miniapp.test.js) | Covered by automated tests with stand-ins. The Mini App was also opened live inside Telegram on the real server |
 | Photo from the coordinator on the lens | [picture.test.js](../test/picture.test.js), [picture.test.js](../glasses/test/picture.test.js) | Tested. Sent from real Telegram as a reply to a clue and drawn in the simulator |
 | Voice notes, off until `/voice on`, never stored | [voicenote.test.js](../test/voicenote.test.js), [voicenote.test.js](../glasses/test/voicenote.test.js) | Tested. Arrived in real Telegram under the clue, played back, and removed by `/end clear`. Off, no recording went out |
-| Live location pushed from the phone | [live.test.js](../glasses/test/live.test.js), [live-missing.test.js](../glasses/test/live-missing.test.js) | Tested with a fake phone feed. Not tried on a real phone or glasses |
-| Safety record file, Team plan in Stars, glasses model on the board | [record.test.js](../test/record.test.js), [stars.test.js](../test/stars.test.js), [kit.test.js](../glasses/test/kit.test.js) | Tested with fakes only. No real Stars payment yet |
+| Live location pushed from the phone | [live.test.js](../glasses/test/live.test.js), [live-missing.test.js](../glasses/test/live-missing.test.js) | Tested with a simulated phone feed. Not tried on a real phone or glasses |
+| Safety record file, Team plan in Stars, glasses model on the board | [record.test.js](../test/record.test.js), [stars.test.js](../test/stars.test.js), [kit.test.js](../glasses/test/kit.test.js) | Covered by automated tests, not yet run live. No real Stars payment yet |
 | `/try` practice teams: separate, 30 minutes, capped, no Telegram, Sheet, AI or disk | [sandbox.test.js](../test/sandbox.test.js) | Tested, and run in a browser at desktop and phone width |
 
 Timers live on the server, so a paused phone still gets noticed. With no signal, items wait and go out later.
@@ -101,8 +101,8 @@ All seven are fixed and tested: the board posted three times at once; turning on
 | Part | Where it stands |
 |---|---|
 | Voice on the lens | Simulator and PC microphone, phrases played by the computer's voice. "The bridge on Mill Lane is flooded" came back word for word. "I am OK" checked in, "I am not OK" didn't. 5 recorded phrases came back right in 3 to 4 s, and "I don't need backup" stayed a clue. One phrase was misheard once and posted as a free clue. Not tried: a human voice on the lens, the glasses mic |
-| App closed | The simulator only sends an exit right after a menu pick, which Lafiya ignores. Fake glasses only. Unknown whether the notice leaves a real phone |
-| Discord | A webhook notice reached a real channel in 1 second. Reply buttons with fakes only |
+| App closed | The simulator only sends an exit right after a menu pick, which Lafiya ignores. Only in automated tests with simulated glasses. Unknown whether the notice leaves a real phone |
+| Discord | A webhook notice reached a real channel in 1 second. Reply buttons only in automated tests, not yet run live |
 | AI | Ran for real through OpenRouter (Claude Haiku): one line in 2.1 s, a summary in 2.6 s, AI buttons under a live clue (pressed live, reply sent). Answer choices not yet |
 | Mini App | Opened inside Telegram on the live server. Shows team, plan and clues |
 | Real G2 glasses | Simulator only. Camera, album, left temple tap and "Still there?" are untested, since the simulator sends no photos or motion |
@@ -129,7 +129,7 @@ A guess: I haven't asked a buyer or tested a price. I'd start with groups that a
 2. Run `npm install`, then `npm start`. The log says "Telegram: polling".
 3. Send `/start` to your bot and use its link to add it to a group as admin.
 4. In the group: `/team Test`, `/run Elm Street`, `/add Ana | Area A1`. A pairing code appears.
-5. In a second window: `cd lafiya\glasses; npm install; npm run dev`. Open the page in the Even Hub simulator and enter the code. `npm run panel` fakes battery, signal and glasses off.
+5. In a second window: `cd lafiya\glasses; npm install; npm run dev`. Open the page in the Even Hub simulator and enter the code. `npm run panel` simulates battery, signal and glasses off.
 6. Tap to check in, pick a quick clue, watch the pin land, then send `/end`.
 
 Other `.env` keys are optional; each turns on one part.
