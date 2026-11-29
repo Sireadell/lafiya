@@ -1,4 +1,4 @@
-# Lafiya: team check-ins on Even G2 glasses, run from Telegram
+# Lafiya: know when a teammate goes quiet
 
 ![CI](https://github.com/Sireadell/lafiya/actions/workflows/ci.yml/badge.svg)
 
@@ -29,13 +29,31 @@ This is the one thing Lafiya exists to do, and you can watch it happen in under 
 
 On a real run the gaps are longer: a check-in every 15 minutes, the coordinator told 2 minutes after it's due, and the whole team 5 minutes after that (17 and 22 minutes). `npm run proof` checks both notices at those real times, on a fake clock.
 
+## What is real and what is not
+
+"Live" here means my own runs on the live server with real Telegram, 25 to 27 November, using my own accounts and two Even Hub simulators.
+
+| Claim | Status |
+|---|---|
+| Missed check-in: coordinator told at 17 minutes, team at 22 | Seen live with real Telegram, on short timers. The real times are checked on a fake clock |
+| A clue lands in the group as a map pin with reply buttons | Seen live with real Telegram |
+| A coordinator's reply reaches the lens in about 2 seconds | Seen live with real Telegram, for a button, a typed line and a photo |
+| Only the setup person or an admin can act | Seen live with real Telegram, from a second account |
+| No position kept after a run | Tested. The live Sheet copy, read after a run, had 0 coordinate-shaped numbers |
+| "I am OK" checks in, "I am not OK" doesn't | Seen in the simulator with the computer's voice. A human voice and the glasses mic not tried |
+| Check-ins wait with no signal and go out later | Tested with fakes only |
+| Team plan paid in Telegram Stars, safety record file | Tested with fakes only |
+| Real G2 glasses, real users, a real Stars payment | Not tried |
+
+The live runs found seven bugs. All are fixed and tested. The full claim-by-claim table, with the test file behind each one, is in [docs/DETAILS.md](docs/DETAILS.md).
+
 ## Why I built it
 
 ![52 hours before anyone noticed](docs/img/01-52-hours.jpg)
 
 October 2004, the Scottish Borders. A stand-in gamekeeper, working alone, was badly hurt when his quad bike rolled over. He had no way to raise the alarm or report in. Nobody noticed he was missing for 52 hours. He didn't survive.
 
-The safety regulator's lesson was plain: people who work alone need a way of keeping in touch ([HSE case study](https://www.hse.gov.uk/agriculture/experience/lone-working-gamekeeper.htm)). That's what I built Lafiya for: small teams out on foot, like welfare-check rounds, charity drivers and flood wardens.
+The safety regulator's lesson was plain: people who work alone need a way of keeping in touch ([HSE case study](https://www.hse.gov.uk/agriculture/experience/lone-working-gamekeeper.htm)). I built Lafiya for small teams out on foot, like welfare-check rounds, charity drivers and flood wardens.
 
 ## One round, start to finish
 
@@ -49,7 +67,7 @@ The side gate is locked, so she picks a quick clue from the menu. It lands in th
 
 ![Maria's reply reaching Ana's lens](docs/img/05-reply.jpg)
 
-Maria taps "Move to your next area". **About two seconds later it's on Ana's lens.** That was seen on the live server with real Telegram, and it held for a typed line, a photo and a question's answer too. Ana taps once, and the group sees she got it. Maria can also send a photo of the right door, a voice message that Ana reads as words, or `/ask all Are you OK?`, and the pinned board counts the answers.
+Maria taps "Move to your next area". **About two seconds later it's on Ana's lens.** Ana taps once, and the group sees she got it. Maria can also send a photo of the right door, a voice message that Ana reads as words, or `/ask all Are you OK?`, and the pinned board counts the answers.
 
 ![Ben's lens shows overdue, and Maria gets the notice](docs/img/06-missed.jpg)
 
@@ -63,19 +81,19 @@ Once Maria reaches him, one button marks him OK.
 
 When Maria ends the run, the group gets a table: check-ins, missed ones, and any area nobody checked in from, with a short AI summary. No position is kept after the run.
 
-It's built on the Even Hub SDK (text and image containers, ring and temple taps, the glasses microphone, motion and device status) and on Telegram's Bot API with a Mini App. A clue becomes a Telegram map pin about 0.65 seconds after it reaches the server (four clues, 626 to 687 ms).
+It's built on the Even Hub SDK (text and image containers, ring and temple taps, the glasses microphone, motion and device status) and on Telegram's Bot API with a Mini App. A clue becomes a Telegram map pin about 0.65 seconds after it reaches the server (four clues, 626 to 687 ms). Timers live on the server, so a paused phone still gets noticed, and with no signal, items wait and go out later.
 
 ## How this differs from what exists
 
 | | Lafiya | Even AI on its own | A plain Telegram group chat | A paid lone-worker alarm service |
 |---|---|---|---|---|
-| Who notices a missed check-in | The server, on a timer. Coordinator told at 17 minutes, team at 22 | Nobody. It answers the wearer, it doesn't watch a team | Only someone who happens to spot the silence | The service, on its own timer |
-| Hands-free | One tap or "OK" on the glasses | Yes, by voice | No, phone out of the pocket | Usually a phone app or a worn alarm button |
-| With glasses off | A Check in button in the volunteer's own Telegram chat, and the coordinator is told the glasses came off | Not used | Works, it's a phone | Works, it's a phone or a device |
-| Setup | Add the bot to the group the team already uses, then `/run` | Nothing to set up | Nothing to set up | Sign up, add each worker, train them on its app |
-| Cost to a small team | Free for 8 people per run. Every volunteer needs G2 glasses | Built into the glasses | Free | Paid per worker |
-| Positions | Shared with your own team only, cleared at `/end` | No team positions | Stay in the chat for good | Held by the provider |
-| What it can't do | Call anyone or replace 999 or 911. Not yet tried on real glasses | Tell anyone else you've gone quiet | Notice a silence by itself | Usually its own app, apart from the chat the team already uses |
+| Who notices a missed check-in | The server, on a timer. Coordinator told at 17 minutes, team at 22 | Nobody. It answers the wearer | Whoever spots the silence | The service, on its timer |
+| Hands-free | One tap or "OK" on the glasses | Yes, by voice | No, phone out | Usually a phone app or alarm button |
+| With glasses off | A Check in button in the volunteer's own Telegram chat, and the coordinator is told | Not used | Works, it's a phone | Works |
+| Setup | Add the bot to the team's group, then `/run` | None | None | Sign up, add and train each worker |
+| Cost to a small team | Free for 8 people per run. Every volunteer needs G2 glasses | Built in | Free | Paid per worker |
+| Positions | Your own team only, cleared at `/end` | None | Stay in the chat | Held by the provider |
+| What it can't do | Call anyone or replace 999 or 911 | Tell anyone you've gone quiet | Notice a silence | Live in the chat the team already uses |
 
 ## Check it in one minute
 
@@ -87,7 +105,7 @@ Open [/try](https://callout-dih6.onrender.com/try). You don't need glasses, a si
 2. Type a clue, say "gate on Mill Lane is locked", and press **Say it**. It lands in the chat with reply buttons.
 3. Press a reply button there. It shows on the lens. Tap again to say "got it".
 
-The page lists more. The missed check-in steps are [above](#see-it-catch-a-missed-check-in).
+The missed check-in steps are [above](#see-it-catch-a-missed-check-in).
 
 To check the code yourself, you need Node 22 or newer. No keys or accounts.
 
@@ -110,152 +128,32 @@ GitHub Actions runs all four on each push. The glasses app is a private beta on 
 
 The server uses one outside package, an MP3 encoder for voice notes. Everything else is plain Node.
 
-## The judging lines
-
-| Judging line | Where you see it |
-|---|---|
-| "Usefulness on G2 · 30%. Solves a real everyday moment, works at a glance and hands-free." | The check-in on a field shift. At a glance: countdown, area, team count. Hands-free: hold to talk, and a due check-in listens for "OK" |
-| "Read and write · 25%. Acting is fast: a short phrase, one tap or the ring, with smart defaults or AI drafts instead of long dictation." | Read: the reply as one line, a photo from the coordinator, and questions with up to 3 one-tap answers. Write: one tap checks in, picks a quick clue or says "got it", or hold, speak, let go. The coordinator answers with a button, an AI suggestion, a reaction, a line, a photo or a voice message, to one person or everyone |
-| "Technical execution · 20%. Works end to end, reliable, clean code." | End to end on the live server with real Telegram, and a try page that needs no glasses. 210 server tests, 72 lens tests, 23 proof checks. Timers live on the server, so a paused phone still gets noticed. With no signal, items wait and go out later |
-| "UX for display and voice · 15%. Clear on a 576 × 288 monochrome display, natural by voice." | A bright main line, a dim status line and a dim hint, each with a line limit. Plain glyphs (● ○ ▲), since the lens drops emoji. Every gesture gets an answer on screen |
-| "Business potential and safety · 10%. Real users and demand, careful with data and money." | Team notices only, not an emergency service. "I'm not OK" never checks in. Only the coordinator can act. No position kept after a run, keys only as hashes, the run notice says what goes to the AI. A Team plan paid in Telegram Stars, with refunds. A safety record file at the end of each run. No real users yet, buyers are a guess |
-
-## On the glasses
-
-| Part of the Even Hub SDK | How Lafiya uses it |
-|---|---|
-| Startup page, three text containers | The three boxes, updated in place |
-| Image container | The coordinator's photo, shrunk to 288 × 144 and greyed on the phone, caption above. Tap says "got it", swipe closes |
-| Tap, double tap, swipe, long press, event source | Ring or right temple tap checks in, left temple repeats the reply. Hold to talk. Double tap exits. Swipe cancels |
-| Menu and list container | Lens menu, quick clues, one-tap answers |
-| Microphone audio | Hold to talk (up to 10 s), Clue by voice (4 s), the spoken "OK". With voice notes on, the clue's recording goes with it. Frames marked as another speaker are dropped (untested) |
-| Motion sensor, device status | "Still there?" after about five minutes with no head movement. Battery, worn, in case, connection |
-| Live app location (`startAppLocationUpdates`), camera, album | The phone pushes each new position to the lens, so clues and check-ins carry a fresh one. A move of 25 m or more reaches the coordinator within 15 s. Stops when the app closes or the person signs out. A photo on the last clue |
-| Local storage, exit events | Sign-in key and the offline queue. Closing the app tells the coordinator |
-| Device info, user info | The coordinator sees each wearer's glasses model. The lens greets the wearer by first name, which never leaves the glasses |
-
-Speech can mean a check-in, quick clue, backup (confirm screen only), cancel, or a clue. "Not", "no", "help", "hurt" never check in.
-
 ## Track 1 (Messaging and News) and Best Telegram
 
-| Prize line on the event page | Where Lafiya answers it |
+| Prize line | Best proof |
 |---|---|
-| Track 1 example: "Reply by voice, or approve a reply drafted by an AI agent" | Volunteers answer by voice (hold to talk) or with one tap. Under each clue the coordinator gets up to 2 AI-drafted replies to approve with one press (pressed live in Telegram, reply sent; delivery to a lens not checked) |
-| Best Telegram: "the best use of Telegram (accounts, bots, channels or Mini Apps) on G2" | A bot, and a Mini App (opened inside Telegram, shows the team and its clues). I left out user accounts, since acting as someone means reading their private chats |
+| Track 1: "Reply by voice, or approve a reply drafted by an AI agent" | Volunteers answer by holding to talk or with one tap. Under each clue the coordinator gets up to 2 AI-drafted replies, and one was pressed live in Telegram and the reply sent |
+| Best Telegram: "the best use of Telegram (accounts, bots, channels or Mini Apps) on G2" | A bot that pins one status board and edits it in place, sends clues as protected map pins, and a Mini App that opened inside Telegram on the live server |
+| Both | A 3 second voice reply from the coordinator showed on Ana's lens as "Check the blue door first." |
 
-| What it does | Telegram feature |
-|---|---|
-| Add-to-group link asking only the rights needed, naming any missing | `startgroup` with `admin=`, `my_chat_member`, `setMyCommands` |
-| `/join 4821` with the lens code, then the coordinator picks the area | Inline keyboard |
-| Refusals and group pairing codes shown to one person only, never safety notices | Ephemeral messages |
-| One status board, pinned and edited in place | `pinChatMessage`, `editMessageText` |
-| Clues and backup requests as map pins with reply buttons and AI suggestions. Mark OK green, Check in blue | `sendVenue`, inline keyboard, button `style` |
-| Live location that follows the wearer (moves after 25 m, at most every 30 s, stopped at the end), a topic per run, a photo under its clue | `editMessageLiveLocation`, `createForumTopic`, `sendPhoto` |
-| A coordinator photo or voice message shows on the lens (voice as words) | `getFile`, speech to text |
-| `/reply all` and `/ask all` reach every lens on the run, and the board counts the answers | `editMessageText` |
-| `/voice on`: a spoken clue's recording under the clue, protected. Off by default | `sendVoice` |
-| Check-ins quiet, missed ones buzz, positions can't be forwarded | `disable_notification`, `protect_content` |
-| Reactions show on the lens (thumbs up is "Seen"), and the bot reacts once a reply is seen | `message_reaction`, `setMessageReaction` |
-| Debrief as a table, with areas nobody checked in from | Rich message table, plain text fallback |
-| A safety record file at `/end`: who checked in when, missed notices, clues. No positions | `sendDocument` (CSV), protected |
-| Free for 8 people per run. A Team plan removes the cap: 250 Stars every 30 days, `/refund` within 7 days | Telegram Stars: `createInvoiceLink` with a subscription, `pre_checkout_query`, `refundStarPayment` |
-| Coordinator dashboard, positions as dots, no map service | Mini App, sign-in checked on the server |
-| Only the setup person or an admin can act; one coordinator can run two teams | `getChatMember` |
-| "Check-in time" in the volunteer's own chat, with a Check in button that works while the app is paused | Private chat |
-| Stays under limits, webhook or polling | 3.1 s between group sends, retry on 429, `setWebhook` with a secret |
+Every Telegram feature used, every Even Hub SDK part, and the Sheet and AI pieces are listed in [docs/DETAILS.md](docs/DETAILS.md).
 
-Discord is a second channel: webhook notices, and signed reply buttons that only listed coordinators can press.
+## Limits
 
-## Track 4: the Sheet and AI
+Lafiya sends team notices. It is not a life-saving tool or an emergency service, and it's no replacement for radios or calling 999 or 911. "Ask team for backup" is a team message and calls nobody. There's no route finding and nothing medical. "Still there?" only asks.
 
-| Part | What it does |
-|---|---|
-| Sheet in and out | A Volunteers tab feeds `/import`. At `/end`, rows go to a Debrief tab (with the AI summary) and a Clues tab. No positions |
-| AI one-line reply | A message over 60 characters becomes one lens line; the full text is under Repeat reply |
-| AI suggestions | Up to 2 reply buttons under each clue (never on safety notices) and up to 3 answers for an open question |
-| AI run summary | Three plain sentences posted at `/end` |
+Nothing listens in the background. The mic opens while you hold to talk or pick Clue by voice, and for three short rounds when a check-in is due or on "Still there?". There's no camera on the glasses, so photos come from the phone. Positions only go to your team's chat, never to the AI.
 
-What goes to the AI service, only if a key is set (Claude or OpenRouter): clue words, coordinator replies over 60 characters, open questions, and the run length and counts for the summary. The server adds no names or positions, but words go as typed or said, so a name inside one goes too. Without a key, long replies are trimmed and answers come from word rules.
+Not checked yet: real G2 glasses (the simulator sends no photos or motion, so the camera, album, left temple tap and "Still there?" are untested), a human voice on the lens, whether the app-closed notice leaves a real phone, and a real loss of signal. An arrow to your area and a trail map aren't built.
 
-## How each claim is checked
+Who would pay is a guess. I haven't asked a buyer or tested a price. I'd start with groups that already run weekly volunteer shifts from a group chat, paying per team. The Team plan is priced at 250 Stars a month to test that, and free teams keep 8 people per run.
 
-"Live" below means my own runs with real Telegram, including full rounds on the live server from 25 to 27 November, with my own accounts and two Even Hub simulators. No real glasses and no other people. After the PC locked, the group saw "gone quiet for 3 minutes", then "back online".
+The full gaps table is in [docs/DETAILS.md](docs/DETAILS.md).
 
-| Claim | Shown by | Status |
-|---|---|---|
-| Clue becomes a protected map pin with reply buttons | [proof.js](server/proof.js), [bot.test.js](test/bot.test.js) | Tested, seen on real Telegram |
-| Missed check-in: coordinator at 17 minutes, team at 22 | [engine.test.js](test/engine.test.js) | Tested, seen live with short timers |
-| Only the setup person or an admin can run, end or reply | [review.test.js](test/review.test.js) | Tested, seen live from a second account, for `/end` and a reply button |
-| Mark OK, private nudges, backup, eyes reaction, `/interval` | [review.test.js](test/review.test.js) | Tested, seen on real Telegram |
-| No position kept after a run, keys and codes only as hashes | `npm run proof`, [engine.test.js](test/engine.test.js) | Tested. The live Sheet copy, read after a run: 0 coordinate-shaped numbers, no raw keys or codes |
-| "I'm not OK", "no" and "help" never check in; backup never sent by voice alone | [voice.test.js](glasses/test/voice.test.js), [intent.test.js](test/intent.test.js) | Tested. Live by voice for "I am not OK" only (see below) |
-| Hold to talk, three-box lens, quick clues per run, one-tap answers, 4 digit join | [glasses/test](glasses/test), [ask.test.js](test/ask.test.js), [join.test.js](test/join.test.js) | Tested. Live: Ben tapped "No" and it showed under the question in about 2 seconds |
-| Replies pushed by a held request, `/status` timings | [longpoll.test.js](test/longpoll.test.js) | Tested. Live: a button press, a typed reply and a photo each reached the lens in about 2 seconds |
-| `/reply all`, `/ask all` with a count on the board, voice message replies | [everyone.test.js](test/everyone.test.js), [stt.test.js](test/stt.test.js) | Tested. Live, once each: `/reply all` reached both lenses, the board read "Yes 1, No 1" after `/ask all Are you OK?`, 20 typed replies in a row all arrived, and a 3 second voice reply showed on Ana's lens as "Check the blue door first." |
-| One-person messages, AI suggestions, button colours, table debrief, two teams, app-closed notice | [private.test.js](test/private.test.js), [drafts.test.js](test/drafts.test.js), [debrief.test.js](test/debrief.test.js), [closed.test.js](test/closed.test.js) | Tested. Live: a code shown "Only visible to you", and AI buttons. The rest fake Telegram only |
-| Offline queue keeps its own time (30 minute cap, never the future) | [review.test.js](test/review.test.js), [offline.test.js](glasses/test/offline.test.js) | Tested: with the signal cut, two check-ins wait, the lens shows "2 waiting to send", and both go out once, oldest first. No real signal loss yet |
-| `/end clear` | [review.test.js](test/review.test.js) | Fake Telegram only |
-| No emergency, life-saving or health wording; AI suggestions with words like trapped or hurt are dropped | [engine.test.js](test/engine.test.js), [view.test.js](glasses/test/view.test.js), [ai.test.js](test/ai.test.js) | Tested |
-| Sheet in and out, AI line and summary | [ai.test.js](test/ai.test.js) | Tested. Ran live with a real Sheet and a real `/end` |
-| "Still there?", Discord buttons, Mini App | [motion.test.js](glasses/test/motion.test.js), [discord.test.js](test/discord.test.js), [miniapp.test.js](test/miniapp.test.js) | Tested with fakes only |
-| Photo from the coordinator on the lens | [picture.test.js](test/picture.test.js), [picture.test.js](glasses/test/picture.test.js) | Tested. Sent from real Telegram as a reply to a clue and drawn in the simulator |
-| Voice notes, off until `/voice on`, never stored | [voicenote.test.js](test/voicenote.test.js), [voicenote.test.js](glasses/test/voicenote.test.js) | Tested. Arrived in real Telegram under the clue, played back, and removed by `/end clear`. Off, no recording went out |
-| Live location pushed from the phone | [live.test.js](glasses/test/live.test.js), [live-missing.test.js](glasses/test/live-missing.test.js) | Tested with a fake phone feed. Not tried on a real phone or glasses |
-| Safety record file, Team plan in Stars, glasses model on the board | [record.test.js](test/record.test.js), [stars.test.js](test/stars.test.js), [kit.test.js](glasses/test/kit.test.js) | Tested with fakes only. No real Stars payment yet |
-| `/try` practice teams: separate, 30 minutes, capped, no Telegram, Sheet, AI or disk | [sandbox.test.js](test/sandbox.test.js) | Tested, and run in a browser at desktop and phone width |
+## More detail
 
-## Bugs the live test found
-
-All seven are fixed and tested: the board posted three times at once; turning on Topics made the bot lose its team; an empty field went as "undefined" and a photo failed; about 1 send in 8 was lost to dropped connections (now retried once); `/import` listed someone twice; the AI summary said "10-minute" for 9; and the simulator's exit after a menu pick read as the app closing (now ignored).
-
-## Not yet checked live, and known gaps
-
-| Part | Where it stands |
-|---|---|
-| Voice on the lens | Simulator and PC microphone, phrases played by the computer's voice. "The bridge on Mill Lane is flooded" came back word for word. "I am OK" checked in, "I am not OK" didn't. 5 recorded phrases came back right in 3 to 4 s, and "I don't need backup" stayed a clue. One phrase was misheard once and posted as a free clue. Not tried: a human voice on the lens, the glasses mic |
-| App closed | The simulator only sends an exit right after a menu pick, which Lafiya ignores. Fake glasses only. Unknown whether the notice leaves a real phone |
-| Discord | A webhook notice reached a real channel in 1 second. Reply buttons with fakes only |
-| AI | Ran for real through OpenRouter (Claude Haiku): one line in 2.1 s, a summary in 2.6 s, AI buttons under a live clue (pressed live, reply sent). Answer choices not yet |
-| Mini App | Opened inside Telegram on the live server. Shows team, plan and clues |
-| Real G2 glasses | Simulator only. Camera, album, left temple tap and "Still there?" are untested, since the simulator sends no photos or motion |
-| Not built | An arrow to your area, a trail map |
-| Gaps not fixed yet | Without a linked coordinator chat, a pairing code can land in the group (with a warning), and the first to open a `?start=` link becomes that volunteer's chat (the group is told who). A first private `/start` shows volunteers the coordinator commands |
-
-## What this is not
-
-- Not a life-saving tool, not an emergency service, and no replacement for radios or calling 999 or 911.
-- No route finding, nothing medical. "Still there?" only asks.
-- Positions only go to your team's chat (Telegram, and Discord if set up), never to the AI.
-- "Ask team for backup" is a team message. It calls nobody.
-- Nothing listens in the background. The mic opens while you hold to talk or pick Clue by voice, and for three short rounds when a check-in is due or on "Still there?".
-- No camera on the glasses. Photos come from the phone.
-
-## Privacy and consent
-
-At `/run`, everyone who joins agrees to share their position with the group during the run, and is told what goes to the AI if it is on. During a run the server holds each volunteer's latest position and recent trail. At `/end` it clears those and every clue's position, stops live locations, and deletes the run's keys and codes. Its notice log writes any coordinate as "[position]".
-
-Pins and notices with coordinates stay in the group, protected from forwarding, unless the coordinator sends `/end clear`. The Mini App shows positions as dots to the coordinator during a run only.
-
-Sign-in keys and pairing codes are only stored as one-way hashes. If your host wipes its disk on restart, `STATE_SHEET_ID` keeps a private copy of the state in your own Google Sheet. It never has a position, but it holds names, areas and Telegram chat ids, so keep it private.
-
-With a speech to text key, the provider deletes the transcript once the words come back. Voice messages and photos go to the group as sent, and with `/voice on` a spoken clue's recording does too (the group is told, and the confirm screen says so). The server never saves photos or recordings. A photo sent to a lens is held in memory for 15 minutes at most. Pairing codes work once and expire after 15 minutes, join codes after 10.
-
-## Who would pay (not validated)
-
-A guess: I haven't asked a buyer or tested a price. I'd start with groups that already run weekly volunteer shifts from a group chat (welfare-check rounds, charity delivery drivers, flood warden schemes), paying per team. The Team plan is priced at 250 Stars a month to test that, and free teams keep 8 people per run. Every volunteer would need G2 glasses.
-
-## Run it with your own bot
-
-1. Get a bot token from @BotFather. In `lafiya`, run `Copy-Item .env.example .env` and put the token in `.env`.
-2. Run `npm install`, then `npm start`. The log says "Telegram: polling".
-3. Send `/start` to your bot and use its link to add it to a group as admin.
-4. In the group: `/team Test`, `/run Elm Street`, `/add Ana | Area A1`. A pairing code appears.
-5. In a second window: `cd lafiya\glasses; npm install; npm run dev`. Open the page in the Even Hub simulator and enter the code. `npm run panel` fakes battery, signal and glasses off.
-6. Tap to check in, pick a quick clue, watch the pin land, then send `/end`.
-
-Other `.env` keys are optional; each turns on one part.
+[docs/DETAILS.md](docs/DETAILS.md) has the full Telegram feature table, the Even Hub SDK table, the claim-by-claim table, privacy and consent, the known gaps, and how to run it with your own bot.
 
 ## What existed before 23 November
 
-Nothing in this repo. I started it on 24 November for this hackathon. The Telegram alert and speech to text approach comes from two of my earlier projects.
-
+Nothing in this repo existed. The first commit is 24 November. Two earlier projects of mine shaped the approach, and no code was copied across: the speech to text step follows my voice record book Gbam (github.com/Sireadell/gbam, AssemblyAI), and the Telegram alert pattern follows an earlier alert bot of mine.

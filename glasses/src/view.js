@@ -195,10 +195,14 @@ export const confirmScreen = (text, secs, what = 'clue', voice = false) => ({
 // The "say OK" window opens when a check-in is overdue. Short answers only, so chatter does not count.
 // Anything that denies, or asks for help, never counts: "not OK" must not check anyone in.
 const REFUSE = /\b(no|not|nope|never|cannot|help|hurt)\b|n['’]t\b|\b(isnt|arent|dont|cant|wont|aint)\b/i;
+// A check-in is made only of check-in words (the same list the server uses), so "fire here" stays a clue.
+const OK_WORDS = new Set(['ok', 'okay', 'o', 'k', 'yes', 'yeah', 'yep', 'fine', 'here', 'all', 'good', 'checking', 'check', 'in', 'i', "i'm", 'im', 'am', "we're", 'we', 'are', 'still', 'thanks', 'thank', 'you', 'now']);
 export function isOk(text) {
   const t = String(text || '').trim();
   if (!t || t.split(/\s+/).length > 5 || REFUSE.test(t)) return false;
-  return /\b(ok|okay|here|checking in|check in|all good|fine|yes)\b/i.test(t.replace(/\./g, ''));
+  const plain = t.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!/\b(ok|okay|here|checking in|check in|all good|fine|yes)\b/.test(plain)) return false;
+  return plain.split(' ').every((w) => OK_WORDS.has(w));
 }
 // What a spoken phrase asks for. The server names it; an older server sends only the words,
 // which are then treated as a clue. A phrase that denies is never turned into a check-in.

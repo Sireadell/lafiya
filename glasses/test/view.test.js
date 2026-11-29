@@ -86,7 +86,7 @@ test('low battery and no signal show on the lens, plain glyphs only', () => {
 
 test('spoken OK accepts short answers only', () => {
   ['OK', 'Okay.', 'ok I am here', 'all good', 'Checking in'].forEach((t) => assert.ok(isOk(t), t));
-  ['', 'Person inside', 'I think we should go back to the road and check it is okay for everyone'].forEach((t) => assert.ok(!isOk(t), t));
+  ['', 'fire here', 'Person here', 'Person inside', 'I think we should go back to the road and check it is okay for everyone'].forEach((t) => assert.ok(!isOk(t), t));
   assert.doesNotMatch(textOf(okScreen(1)), /SOS|emergency|\p{Extended_Pictographic}/u);
 });
 

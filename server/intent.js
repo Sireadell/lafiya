@@ -6,7 +6,7 @@ const REFUSE = /\b(not|no|never|help|hurt)\b|n't\b/;
 const NEGATED = /\b(not|no|never)\b|n't\b/;
 const OK_KEY = /\b(ok|okay|here|checking in|check in|all good|fine|yes)\b/;
 // A check-in is made only of check-in words, so "person here" stays a clue.
-const OK_WORDS = new Set(['ok', 'okay', 'o', 'k', 'yes', 'yeah', 'yep', 'fine', 'here', 'all', 'good', 'checking', 'check', 'in', 'i', "i'm", 'im', 'am', "we're", 'we', 'are', 'still', 'thanks', 'thank', 'you']);
+const OK_WORDS = new Set(['ok', 'okay', 'o', 'k', 'yes', 'yeah', 'yep', 'fine', 'here', 'all', 'good', 'checking', 'check', 'in', 'i', "i'm", 'im', 'am', "we're", 'we', 'are', 'still', 'thanks', 'thank', 'you', 'now']);
 
 export function isOk(text) {
   const t = norm(text);
