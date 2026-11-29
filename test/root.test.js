@@ -1,4 +1,4 @@
-// The bare live address opens the try page instead of "not found".
+// The bare live address shows the home page, and /try still answers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-test('the bare address sends the visitor to /try, and /try answers', async (t) => {
+test('the bare address shows the home page, and /try answers', async (t) => {
   // An empty folder and no keys, so the server reads no saved state and talks to no chat app.
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'callout-root-'));
   const port = 18000 + Math.floor(Math.random() * 1000);
@@ -24,9 +24,16 @@ test('the bare address sends the visitor to /try, and /try answers', async (t) =
     server.on('exit', (c) => fail(new Error(`server stopped (${c})`)));
   });
   const root = await fetch(`http://127.0.0.1:${port}/`, { redirect: 'manual' });
-  assert.equal(root.status, 302);
-  assert.equal(root.headers.get('location'), '/try');
-  const page = await fetch(`http://127.0.0.1:${port}/`);
+  assert.equal(root.status, 200);
+  assert.match(root.headers.get('content-type') || '', /text\/html/);
+  const html = await root.text();
+  assert.match(html, /Know when a teammate goes quiet/);
+  assert.match(html, /href="\/try"/);
+  assert.doesNotMatch(html, /BOT_USERNAME/);
+  const lens = await fetch(`http://127.0.0.1:${port}/home/lens.jpg`);
+  assert.equal(lens.status, 200);
+  assert.equal(lens.headers.get('content-type'), 'image/jpeg');
+  const page = await fetch(`http://127.0.0.1:${port}/try`);
   assert.equal(page.status, 200);
   assert.match(page.headers.get('content-type') || '', /text\/html/);
 });

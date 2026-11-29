@@ -99,10 +99,16 @@ const server = http.createServer(async (req, res) => {
     }
     // Telegram's updates are never limited: they are checked by their secret above.
     if (limited(callerOf(req))) return send(res, 429, { error: 'slow down' });
-    // The bare address opens the try page, so a first click never lands on "not found".
+    // The bare address is the home page, with a Try it now button to the try page.
     if ((req.method === 'GET' || req.method === 'HEAD') && url.pathname === '/') {
-      res.writeHead(302, { location: '/try' });
-      return res.end();
+      const page = fs.readFileSync(new URL('./public/home.html', import.meta.url), 'utf8');
+      const html = botName ? page.replaceAll('BOT_USERNAME', botName) : page.replace(/\s*<li><a href="https:\/\/t\.me\/BOT_USERNAME">[^<]*<\/a><\/li>/, '');
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' });
+      return res.end(req.method === 'HEAD' ? undefined : html);
+    }
+    if (req.method === 'GET' && url.pathname === '/home/lens.jpg') {
+      res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400' });
+      return res.end(fs.readFileSync(new URL('./public/home-lens.jpg', import.meta.url)));
     }
     if (req.method === 'POST' && url.pathname === '/discord/interactions') {
       const raw = await rawBody(req);

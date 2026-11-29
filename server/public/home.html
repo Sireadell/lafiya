@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lafiya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Direction D1: Pinterest-loud, Even-polite. Brick field, giant headline at 700, squared buttons. */
+:root{
+  --brick:#9c3b22;
+  --brick-deep:#7a2c18;
+  --brick-frame:#5f2212;
+  --bone:#f5ede3;
+  --dark:#1f1512;
+  --ink:#231713;
+  --muted:#5e4a42;
+  --muted-dark:#c9b8ab;
+  --line-bone:#ddd0c3;
+  --giant:clamp(3.25rem,8vw,6.5rem);
+  --small:1.125rem;
+  --tiny:0.8125rem;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gutter:16px;
+  --max:1240px;
+}
+@media(min-width:720px){:root{--gutter:40px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bone);color:var(--ink);font:400 var(--small)/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+section{scroll-margin-top:24px}
+
+.giant{font:700 var(--giant)/.92 var(--sans);letter-spacing:-.04em;margin:0}
+.tiny{font-size:var(--tiny);line-height:1.5}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:4px;background:var(--bone);color:var(--brick);font:700 var(--small)/1 var(--sans);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* 1. hero */
+.hero{background:var(--brick);color:var(--bone);padding:0 0 56px;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font:700 var(--tiny)/1 var(--sans);letter-spacing:.02em;text-decoration:none;text-transform:uppercase}
+.top nav{display:flex;gap:20px}
+.top nav a{font-size:var(--tiny);text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+.hero-grid{display:grid;gap:40px;margin-top:48px}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;margin-top:56px}}
+.hero h1{max-width:11ch}
+.hero .act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:32px 0 0}
+.hero .act p{margin:0;max-width:34ch}
+.hero .act .tiny a{font-weight:600}
+
+/* the scene: Ana at the door, lens card called out from her glasses */
+.scene{position:relative;aspect-ratio:600/560;width:100%;max-width:600px;margin:0 auto}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lens{position:absolute;left:0;top:0;width:66%;background:#140d0b;border-radius:6px;padding:6px;box-shadow:0 24px 48px -18px rgba(20,8,4,.6);z-index:1}
+@media(min-width:720px){.lens{padding:8px}}
+.crop{aspect-ratio:868/446;overflow:hidden;border-radius:3px}
+.crop img{width:147.5%;max-width:none;margin:-14.2% 0 0 -24%}
+.hero .cap{margin:16px 0 0;max-width:60ch}
+.s-rain{stroke:var(--bone);opacity:.28}
+.s-ground{fill:var(--brick-deep)}
+.s-puddle{fill:var(--bone);opacity:.14}
+.s-frame{fill:var(--brick-frame)}
+.s-door{fill:var(--brick-deep)}
+.s-slat{stroke:var(--brick-frame);stroke-width:4}
+.s-knob{fill:var(--bone)}
+.s-awning{fill:var(--dark)}
+
+.s-skin{fill:#e8c4a6}
+.s-hair{fill:var(--dark)}
+.s-eye{fill:var(--dark)}
+.s-mouth{stroke:#8a4a33;stroke-width:1.6;fill:none;stroke-linecap:round}
+.s-coat{fill:#2c1d18}
+.s-collar{fill:#120b09}
+.s-fold{stroke:#120b09;stroke-width:1.5;fill:none}
+.s-sleeve{stroke:#2c1d18;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.s-leg{fill:var(--dark)}
+.s-shoe{fill:#120b09}
+.s-bag{fill:var(--bone)}
+.s-bagline{stroke:var(--bone);stroke-width:2.5;fill:none}
+.s-box{fill:var(--bone)}
+.s-boxline{stroke:var(--brick-deep);stroke-width:2;fill:none}
+.s-glasses{stroke:var(--dark);stroke-width:2.2;fill:rgba(245,237,227,.35)}
+.s-temple{stroke:var(--dark);stroke-width:2.2;fill:none}
+.s-call{stroke:var(--bone);stroke-width:2;stroke-dasharray:5 5;fill:none}
+.s-ring{stroke:var(--bone);stroke-width:1.5;fill:none}
+
+/* 2. steps */
+.steps{padding:80px 0 72px}
+.steps h2{font:700 var(--small)/1.3 var(--sans);margin:0 0 32px}
+.clock{list-style:none;margin:0;padding:0;display:grid;gap:32px}
+@media(min-width:820px){.clock{grid-template-columns:repeat(3,1fr);gap:40px}}
+.clock li{border-top:2px solid var(--ink);padding-top:16px}
+.clock .num{display:flex;align-items:baseline;gap:8px;color:var(--brick)}
+.clock .num .tiny{font-weight:600;color:var(--ink)}
+.clock h3{font:700 var(--small)/1.3 var(--sans);margin:16px 0 4px}
+.clock p{margin:0;color:var(--muted)}
+.steps .foot{margin:32px 0 0;color:var(--muted);max-width:70ch}
+
+/* 3. story */
+.story{background:var(--dark);color:var(--bone);padding:88px 0 80px}
+.story h2{max-width:11ch}
+.story .grid{display:grid;gap:24px;margin:40px 0 0}
+@media(min-width:820px){.story .grid{grid-template-columns:1fr 1fr;gap:48px;align-items:start}}
+.story p{margin:0;max-width:46ch}
+.story .tiny{color:var(--muted-dark);margin-top:12px}
+.story .why{border-left:2px solid var(--brick);padding-left:20px}
+.story .why b{font-weight:700}
+
+/* 4. facts */
+.facts{padding:80px 0 72px}
+.facts h2{font:700 var(--small)/1.3 var(--sans);margin:0 0 4px}
+.facts .lead{margin:0 0 24px;color:var(--muted)}
+.rows{list-style:none;margin:0;padding:0;display:grid}
+@media(min-width:1024px){.rows{grid-template-columns:1fr 1fr;column-gap:48px}}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid var(--line-bone);padding:12px 0 16px}
+.rows .giant{white-space:nowrap}
+.rows span:last-child{text-align:right;color:var(--muted);max-width:14ch}
+.facts .src{margin:20px 0 0;color:var(--muted)}
+
+/* 5. close */
+.close{background:var(--brick);color:var(--bone);padding:80px 0}
+.close h2{max-width:12ch}
+.close .act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:36px 0 0}
+.close .act p{margin:0}
+
+footer{background:var(--dark);color:var(--muted-dark);padding:40px 0 48px}
+footer .wrap{display:grid;gap:24px}
+@media(min-width:820px){footer .wrap{grid-template-columns:2fr 1fr 1fr}}
+footer h3{font:700 var(--tiny)/1 var(--sans);color:var(--bone);margin:0 0 12px;letter-spacing:.02em;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer p{margin:0;max-width:40ch}
+</style>
+</head>
+<body>
+
+<main>
+  <section class="hero" aria-label="Lafiya">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="#">Lafiya</a>
+        <nav aria-label="Main">
+          <a href="#steps">How it works</a>
+          <a href="https://github.com/Sireadell/lafiya">Code &#8599;</a>
+        </nav>
+      </header>
+      <div class="hero-grid">
+        <div>
+          <h1 class="giant">Know when a teammate goes quiet.</h1>
+          <div class="act">
+            <a class="btn" href="/try">Try it now</a>
+            <p class="tiny">A check-in on Even G2 glasses, run from the team's Telegram group. One tap says you're OK. Runs in your browser, no glasses or sign-in needed. <a href="https://youtu.be/hwpQFUouZj8">Watch the demo, 2:56 &#8599;</a></p>
+          </div>
+        </div>
+        <figure style="margin:0">
+          <div class="scene">
+            <svg viewBox="0 0 600 560" role="img" aria-label="Illustration of Ana at a door in the rain, arms full of boxes, wearing Even G2 glasses. A line runs from her glasses to what her lens shows.">
+              <defs>
+                <pattern id="rain1" width="36" height="44" patternUnits="userSpaceOnUse">
+                  <line class="s-rain" x1="30" y1="0" x2="22" y2="18" stroke-width="2"/>
+                  <line class="s-rain" x1="12" y1="22" x2="4" y2="40" stroke-width="2"/>
+                </pattern>
+                <linearGradient id="fade1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff"/></linearGradient>
+                <mask id="m1"><rect width="600" height="545" fill="url(#fade1)"/></mask>
+              </defs>
+              <rect width="600" height="545" fill="url(#rain1)" mask="url(#m1)"/>
+              <rect class="s-ground" x="0" y="540" width="600" height="20"/>
+              <ellipse class="s-puddle" cx="200" cy="548" rx="70" ry="5"/>
+              <ellipse class="s-puddle" cx="520" cy="550" rx="50" ry="4"/>
+              <!-- door -->
+              <rect class="s-frame" x="418" y="180" width="168" height="362"/>
+              <rect class="s-door" x="432" y="194" width="140" height="348"/>
+              <line class="s-slat" x1="444" y1="214" x2="560" y2="214"/>
+              <line class="s-slat" x1="444" y1="228" x2="560" y2="228"/>
+              <line class="s-slat" x1="444" y1="242" x2="560" y2="242"/>
+              <circle class="s-knob" cx="446" cy="378" r="5"/>
+              <polygon class="s-awning" points="400,180 600,180 592,150 412,150"/>
+              <!-- Ana: legs and shoes -->
+              <path class="s-leg" d="M314 416 h14 l-1 116 h-12 z"/>
+              <path class="s-leg" d="M334 416 h14 l2 116 h-12 z"/>
+              <path class="s-shoe" d="M312 530 h17 q9 0 11 9 h-28 z"/>
+              <path class="s-shoe" d="M336 530 h17 q9 0 11 9 h-28 z"/>
+              <!-- back arm with a bag -->
+              <path class="s-sleeve" d="M312 300 Q302 332 302 368"/>
+              <path class="s-bagline" d="M290 386 q12 -20 24 0"/>
+              <path class="s-bag" d="M284 384 h36 l-3 46 h-30 z"/>
+              <circle class="s-skin" cx="302" cy="374" r="6"/>
+              <!-- neck and coat -->
+              <rect class="s-skin" x="326" y="276" width="11" height="16"/>
+              <path class="s-coat" d="M306 304 Q306 290 320 288 L344 288 Q356 290 357 304 L364 420 Q332 426 300 420 Z"/>
+              <path class="s-collar" d="M318 288 L331 298 L344 288 L350 292 L339 316 L331 300 L323 314 L312 292 Z"/>
+              <path class="s-fold" d="M331 300 L331 418 M318 370 h10"/>
+              <!-- head: face turned a little toward us -->
+              <ellipse class="s-skin" cx="333" cy="262" rx="15" ry="20"/>
+              <path class="s-skin" d="M346 258 q6 5 1 9 z"/>
+              <ellipse class="s-skin" cx="319" cy="265" rx="3.5" ry="5"/>
+              <path class="s-hair" d="M318 262 C313 244 323 235 336 236 C347 237 353 245 350 251 C342 247 332 247 326 252 C322 262 323 278 325 294 C314 296 306 289 308 277 C309 270 313 266 318 262 Z"/>
+              <circle class="s-eye" cx="331" cy="261" r="1.6"/>
+              <circle class="s-eye" cx="343" cy="261" r="1.6"/>
+              <path class="s-mouth" d="M337 273 q4 2 7 -1"/>
+              <!-- glasses -->
+              <path class="s-temple" d="M325 260 L318 259"/>
+              <rect class="s-glasses" x="325" y="256" width="11" height="9" rx="2.5"/>
+              <rect class="s-glasses" x="338" y="256" width="11" height="9" rx="2.5"/>
+              <path class="s-temple" d="M336 259.5 h2"/>
+              <!-- front arm and the boxes -->
+              <path class="s-sleeve" d="M350 300 Q358 326 356 346 L372 348"/>
+              <rect class="s-box" x="360" y="322" width="54" height="40" rx="2"/>
+              <path class="s-boxline" d="M360 336 h54 M387 322 v14"/>
+              <rect class="s-box" x="366" y="294" width="42" height="28" rx="2"/>
+              <path class="s-boxline" d="M366 304 h42"/>
+              <circle class="s-skin" cx="366" cy="350" r="6"/>
+              <!-- call-out from her glasses to the lens card -->
+              <circle class="s-ring" cx="337" cy="261" r="17"/>
+              <path class="s-call" d="M337 244 L337 210"/>
+            </svg>
+            <div class="lens"><div class="crop"><img src="/home/lens.jpg" alt="Ana's lens: next check-in in 4 minutes 20, her area, and 2 of 2 of the team checked in" width="1280" height="720"></div></div>
+          </div>
+          <figcaption class="cap tiny">Ana at the door, arms full. Her lens: her next check-in, her area, and how many of the team have checked in.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="steps">
+    <div class="wrap">
+      <h2>What happens when a check-in is missed</h2>
+      <ol class="clock">
+        <li>
+          <div class="num"><span class="giant">15</span><span class="tiny">min, check-in due</span></div>
+          <h3>Ana's next check-in comes up</h3>
+          <p>Her lens has been counting down. Normally one tap clears it.</p>
+        </li>
+        <li>
+          <div class="num"><span class="giant">17</span><span class="tiny">min, no tap</span></div>
+          <h3>Maria, the coordinator, is told</h3>
+          <p>A notice lands in the group with Ana's last position and reply buttons.</p>
+        </li>
+        <li>
+          <div class="num"><span class="giant">22</span><span class="tiny">min, still no tap</span></div>
+          <h3>The whole team is told</h3>
+          <p>Everyone in the group sees it. When someone reaches her, one button marks her OK.</p>
+        </li>
+      </ol>
+      <p class="foot tiny">Those are the real-run times. On the try page a check-in is due every 2 minutes, so the whole thing plays out in under four.</p>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="wrap">
+      <h2 class="giant">52 hours before anyone noticed.</h2>
+      <div class="grid">
+        <div>
+          <p>October 2004, the Scottish Borders. A stand-in gamekeeper working alone rolled his quad bike and was badly hurt. He had no way to report in. He didn't survive.</p>
+          <p class="tiny">From the safety regulator's <a href="https://www.hse.gov.uk/agriculture/experience/lone-working-gamekeeper.htm">HSE case study &#8599;</a>. Its lesson: people who work alone need a way of keeping in touch.</p>
+        </div>
+        <p class="why"><b>Lafiya</b> is a check-in on Even G2 glasses, run from the team's Telegram group. I built it so someone notices in minutes, not hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" id="proof">
+    <div class="wrap">
+      <h2>What I've checked</h2>
+      <p class="lead">Numbers from the project README. You can run every one of them from the code.</p>
+      <ul class="rows">
+        <li><span class="giant">210/210</span><span>server tests pass</span></li>
+        <li><span class="giant">72/72</span><span>lens tests pass</span></li>
+        <li><span class="giant">23/23</span><span>full-run proof checks pass</span></li>
+        <li><span class="giant">~2s</span><span>for a reply to reach the lens, seen live</span></li>
+      </ul>
+      <p class="src tiny">Tests run on every push. <a href="https://github.com/Sireadell/lafiya">See the code &#8599;</a> &nbsp; <a href="https://youtu.be/hwpQFUouZj8">Watch one round, start to finish, 2:56 &#8599;</a></p>
+    </div>
+  </section>
+
+  <section class="close" aria-label="Try it">
+    <div class="wrap">
+      <h2 class="giant">Tap once, stop, and watch the notice arrive.</h2>
+      <div class="act">
+        <a class="btn" href="/try">Try it now</a>
+        <p class="tiny">Runs in your browser with your own practice team.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>Lafiya</h3>
+      <p class="tiny">"Lafiya" is how you ask "are you well?" in Hausa. That's the question every check-in asks.</p>
+    </div>
+    <div>
+      <h3>On this page</h3>
+      <ul class="tiny">
+        <li><a href="#steps">The missed check-in</a></li>
+        <li><a href="#story">Why I built it</a></li>
+        <li><a href="#proof">What I've checked</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Project</h3>
+      <ul class="tiny">
+        <li><a href="/try">Try it now</a></li>
+        <li><a href="https://github.com/Sireadell/lafiya">Code on GitHub &#8599;</a></li>
+        <li><a href="https://t.me/BOT_USERNAME">Telegram bot &#8599;</a></li>
+        <li><a href="https://youtu.be/hwpQFUouZj8">Demo video &#8599;</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
