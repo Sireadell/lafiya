@@ -17,6 +17,23 @@ Demo video (2:56): https://youtu.be/hwpQFUouZj8. It runs in the Even Hub simulat
 | Status page | https://callout-dih6.onrender.com/status (which parts are on, no names or positions) |
 | Code | https://github.com/Sireadell/lafiya |
 
+## Why I built it
+
+![52 hours before anyone noticed](docs/img/01-52-hours.jpg)
+
+October 2004, the Scottish Borders. A stand-in gamekeeper, working alone, was badly hurt when his quad bike rolled over. He had no way to raise the alarm or report in. Nobody noticed he was missing for 52 hours. He didn't survive.
+
+The safety regulator's lesson was plain: people who work alone need a way of keeping in touch ([HSE case study](https://www.hse.gov.uk/agriculture/experience/lone-working-gamekeeper.htm)).
+
+The same gap is there for anyone out of sight of the rest of their group:
+
+- Hikers
+- Friends out on a walk, or playing a game in the woods
+- Volunteers on foot: welfare checks, charity drivers, flood wardens
+- Anyone who works or plays alone, or in a small group spread out
+
+I built Lafiya so someone notices in minutes, not hours.
+
 ## See it catch a missed check-in
 
 This is the one thing Lafiya exists to do, and you can watch it happen in under four minutes.
@@ -46,14 +63,6 @@ On a real run the gaps are longer: a check-in every 15 minutes, the coordinator 
 | Real G2 glasses, real users, a real Stars payment | Not tried |
 
 The live runs found seven bugs. All are fixed and tested. The full claim-by-claim table, with the test file behind each one, is in [docs/DETAILS.md](docs/DETAILS.md).
-
-## Why I built it
-
-![52 hours before anyone noticed](docs/img/01-52-hours.jpg)
-
-October 2004, the Scottish Borders. A stand-in gamekeeper, working alone, was badly hurt when his quad bike rolled over. He had no way to raise the alarm or report in. Nobody noticed he was missing for 52 hours. He didn't survive.
-
-The safety regulator's lesson was plain: people who work alone need a way of keeping in touch ([HSE case study](https://www.hse.gov.uk/agriculture/experience/lone-working-gamekeeper.htm)). I built Lafiya for small teams out on foot, like welfare-check rounds, charity drivers and flood wardens.
 
 ## One round, start to finish
 
