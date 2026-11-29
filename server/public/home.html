@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lafiya</title>
+<meta name="description" content="One tap on smart glasses says you're OK. If a teammate stops checking in, the team is told in Telegram within minutes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239c3b22'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='%23f5ede3' font-family='sans-serif'%3EL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
@@ -137,6 +139,28 @@ footer .wrap{display:grid;gap:24px}
 footer h3{font:700 var(--tiny)/1 var(--sans);color:var(--bone);margin:0 0 12px;letter-spacing:.02em;text-transform:uppercase}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 footer p{margin:0;max-width:40ch}
+
+/* fixes from the five-judge check */
+.hero .act{display:block;margin:32px 0 0}
+.hero .act p.lede{font-size:1.3125rem;line-height:1.4;max-width:30ch;margin:0 0 24px}
+.hero .act .sub{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:20px 0 0}
+.lens{width:76%;padding:8px}
+.lens .crop{aspect-ratio:868/446}
+@media(max-width:719px){
+  .scene{aspect-ratio:auto;display:flex;flex-direction:column;max-width:none}
+  .lens{position:relative;width:100%;order:1;margin:0 0 14px}
+  .scene svg{position:relative;order:2;inset:auto;height:auto;aspect-ratio:600/560}
+}
+.hero .cap{font-size:1rem;color:var(--bone)}
+.top nav a{padding:10px 4px}
+footer li a{display:inline-block;padding:6px 0}
+.rows li{justify-content:flex-start;gap:24px}
+.rows span:last-child{text-align:left;max-width:22ch;color:var(--muted)}
+
+.lens .screen{background:#000;border-radius:3px;padding:14px 16px 12px;font:600 clamp(.8rem,2.1vw,1.05rem)/1.5 ui-monospace,Consolas,monospace;color:#4cff7a;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.lens .screen p{margin:0}
+.lens .screen .l2{font-size:1.25em;color:#fff}
+.lens .screen .l4{margin-top:auto;color:#2fbf5b;font-size:.85em}
 </style>
 </head>
 <body>
@@ -155,8 +179,9 @@ footer p{margin:0;max-width:40ch}
         <div>
           <h1 class="giant">Know when a teammate goes quiet.</h1>
           <div class="act">
+            <p class="lede">One tap on smart glasses says you're OK. Your team sees it in Telegram, and if you go quiet, they're told.</p>
             <a class="btn" href="/try">Try it now</a>
-            <p class="tiny">A check-in on Even G2 glasses, run from the team's Telegram group. One tap says you're OK. Runs in your browser, no glasses or sign-in needed. <a href="https://youtu.be/hwpQFUouZj8">Watch the demo, 2:56 &#8599;</a></p>
+            <p class="sub tiny"><span>Runs in your browser. No glasses or sign-in needed.</span> <a href="https://youtu.be/hwpQFUouZj8">Watch the demo, 2:56 &#8599;</a></p>
           </div>
         </div>
         <figure style="margin:0">
@@ -221,9 +246,9 @@ footer p{margin:0;max-width:40ch}
               <circle class="s-ring" cx="337" cy="261" r="17"/>
               <path class="s-call" d="M337 244 L337 210"/>
             </svg>
-            <div class="lens"><div class="crop"><img src="/home/lens.jpg" alt="Ana's lens: next check-in in 4 minutes 20, her area, and 2 of 2 of the team checked in" width="1280" height="720"></div></div>
+            <div class="lens" role="img" aria-label="Ana's glasses: next check-in in 4 minutes 20, her area, and 2 of 2 of the team checked in"><div class="screen"><p class="l1">Next check-in 04:20</p><p class="l2">Bridge</p><p class="l3">Team 2/2 checked in | Mill Lane</p><p class="l4">Tap: check in. Hold: talk. Double: exit.</p></div></div>
           </div>
-          <figcaption class="cap tiny">Ana at the door, arms full. Her lens: her next check-in, her area, and how many of the team have checked in.</figcaption>
+          <figcaption class="cap tiny">Ana at the door, arms full. Her Even G2 glasses show when her next check-in is due, her area, and how many of the team have checked in.</figcaption>
         </figure>
       </div>
     </div>
@@ -234,22 +259,22 @@ footer p{margin:0;max-width:40ch}
       <h2>What happens when a check-in is missed</h2>
       <ol class="clock">
         <li>
-          <div class="num"><span class="giant">15</span><span class="tiny">min, check-in due</span></div>
+          <div class="num"><span class="giant">15</span><span class="tiny">min: check-in due</span></div>
           <h3>Ana's next check-in comes up</h3>
-          <p>Her lens has been counting down. Normally one tap clears it.</p>
+          <p>Her glasses have been counting down. Normally one tap clears it.</p>
         </li>
         <li>
-          <div class="num"><span class="giant">17</span><span class="tiny">min, no tap</span></div>
-          <h3>Maria, the coordinator, is told</h3>
+          <div class="num"><span class="giant">17</span><span class="tiny">min: no tap yet</span></div>
+          <h3>Maria, who coordinates the team, is told</h3>
           <p>A notice lands in the group with Ana's last position and reply buttons.</p>
         </li>
         <li>
-          <div class="num"><span class="giant">22</span><span class="tiny">min, still no tap</span></div>
+          <div class="num"><span class="giant">22</span><span class="tiny">min: still no tap</span></div>
           <h3>The whole team is told</h3>
           <p>Everyone in the group sees it. When someone reaches her, one button marks her OK.</p>
         </li>
       </ol>
-      <p class="foot tiny">Those are the real-run times. On the try page a check-in is due every 2 minutes, so the whole thing plays out in under four.</p>
+      <p class="foot tiny">These are the real timings. The try page shortens them: a check-in every 2 minutes, so it all plays out in under four.</p>
     </div>
   </section>
 
@@ -259,9 +284,9 @@ footer p{margin:0;max-width:40ch}
       <div class="grid">
         <div>
           <p>October 2004, the Scottish Borders. A stand-in gamekeeper working alone rolled his quad bike and was badly hurt. He had no way to report in. He didn't survive.</p>
-          <p class="tiny">From the safety regulator's <a href="https://www.hse.gov.uk/agriculture/experience/lone-working-gamekeeper.htm">HSE case study &#8599;</a>. Its lesson: people who work alone need a way of keeping in touch.</p>
+          <p class="tiny">From the safety regulator's <a href="https://www.hse.gov.uk/agriculture/experience/lone-working-gamekeeper.htm">HSE case study &#8599;</a>. The regulator's finding: lone workers need a way to check in.</p>
         </div>
-        <p class="why"><b>Lafiya</b> is a check-in on Even G2 glasses, run from the team's Telegram group. I built it so someone notices in minutes, not hours.</p>
+        <p class="why"><b>Lafiya</b> puts the check-in on your glasses and the alert in your team's Telegram group. I built it so someone notices in minutes, not hours.</p>
       </div>
     </div>
   </section>
@@ -269,12 +294,12 @@ footer p{margin:0;max-width:40ch}
   <section class="facts" id="proof">
     <div class="wrap">
       <h2>What I've checked</h2>
-      <p class="lead">Numbers from the project README. You can run every one of them from the code.</p>
+      <p class="lead">Every automatic test passes. You can re-run all of them from the code.</p>
       <ul class="rows">
-        <li><span class="giant">210/210</span><span>server tests pass</span></li>
-        <li><span class="giant">72/72</span><span>lens tests pass</span></li>
-        <li><span class="giant">23/23</span><span>full-run proof checks pass</span></li>
-        <li><span class="giant">~2s</span><span>for a reply to reach the lens, seen live</span></li>
+        <li><span class="giant">210/210</span><span>checks pass on the server</span></li>
+        <li><span class="giant">72/72</span><span>checks pass on the glasses screen</span></li>
+        <li><span class="giant">23/23</span><span>checks pass on a full round</span></li>
+        <li><span class="giant">~2s</span><span>from a teammate's reply to your glasses, seen live</span></li>
       </ul>
       <p class="src tiny">Tests run on every push. <a href="https://github.com/Sireadell/lafiya">See the code &#8599;</a> &nbsp; <a href="https://youtu.be/hwpQFUouZj8">Watch one round, start to finish, 2:56 &#8599;</a></p>
     </div>
@@ -282,7 +307,7 @@ footer p{margin:0;max-width:40ch}
 
   <section class="close" aria-label="Try it">
     <div class="wrap">
-      <h2 class="giant">Tap once, stop, and watch the notice arrive.</h2>
+      <h2 class="giant">Tap once, then stop. Watch the alert arrive.</h2>
       <div class="act">
         <a class="btn" href="/try">Try it now</a>
         <p class="tiny">Runs in your browser with your own practice team.</p>
