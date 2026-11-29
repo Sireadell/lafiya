@@ -68,6 +68,8 @@ The live runs found seven bugs. All are fixed and tested. The full claim-by-clai
 
 The chat pictures below were seen live with real Telegram, using my own accounts and Even Hub simulators.
 
+On 29 November a family member, not me, pressed a reply button from my coordinator account, and it showed on the simulator lens.
+
 ![Maria in the hall, Ana at the door](docs/img/02-round.jpg)
 
 Maria runs a volunteer round from the hall. Ana is at a door in the rain, hands full, phone in her pocket. Her lens shows when her next check-in is due, her area, and how many of the team have checked in. One tap and she's checked in. The pinned board in the group updates by itself.
